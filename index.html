@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>中央整体接骨院 | からだの声に、耳をすませて。</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Manrope:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "surface-container": "#f0eee9",
+        "surface-container-highest": "#e4e2dd",
+        "surface-container-lowest": "#ffffff",
+        "secondary-container": "#fedb9b",
+        "secondary-fixed-dim": "#e4c285",
+        "surface-container-low": "#f5f3ee",
+        "background": "#fbf9f4",
+        "surface": "#fbf9f4",
+        "error": "#ba1a1a",
+        "tertiary": "#163328",
+        "outline": "#727974",
+        "on-surface-variant": "#424844",
+        "primary-container": "#2d4a3e",
+        "outline-variant": "#c1c8c3",
+        "on-surface": "#1b1c19",
+        "surface-dim": "#dbdad5",
+        "secondary-fixed": "#ffdea4",
+        "on-secondary-container": "#795f2b",
+        "on-secondary": "#ffffff",
+        "primary": "#163328",
+        "surface-variant": "#e4e2dd",
+        "secondary": "#745a27",
+        "on-primary": "#ffffff",
+        "surface-container-high": "#eae8e3",
+        "on-primary-container": "#99b9a9",
+      },
+      fontFamily: {
+        "headline": ["Noto Serif JP", "serif"],
+        "body": ["Manrope", "Noto Sans JP", "sans-serif"],
+        "label": ["Manrope", "sans-serif"]
+      },
+    },
+  },
+}
+</script>
+<style>
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+}
+.serif-vertical {
+  writing-mode: vertical-rl;
+}
+.page { display: none; }
+.page.active { display: block; }
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+.fade-in { animation: fadeIn 0.6s ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slideUp 0.8s ease-out; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Hamburger */
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: #163328; transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.mobile-menu.open { max-height: 600px; }
+/* Observer animation */
+.observe-fade { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.observe-fade.visible { opacity: 1; transform: translateY(0) !important; }
+/* Form styles */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #745a27;
+  box-shadow: 0 0 0 2px rgba(116, 90, 39, 0.15);
+}
+/* Timeline */
+.timeline-dot { position: relative; }
+.timeline-dot::before {
+  content: ''; position: absolute; left: -29px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #745a27; border: 3px solid #fbf9f4;
+}
+/* FAQ */
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-answer.open { max-height: 300px; }
+/* Table stripe */
+.price-row:nth-child(even) { background: #f5f3ee; }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-container">
+
+<!-- ========== NAVIGATION ========== -->
+<nav id="mainNav" class="fixed top-0 w-full z-50 transition-all duration-300">
+  <div class="bg-surface/80 backdrop-blur-xl">
+    <div class="flex justify-between items-center px-6 md:px-12 py-4 md:py-5 max-w-7xl mx-auto">
+      <a href="#" onclick="navigateTo('home')" class="text-xl md:text-2xl font-headline font-bold text-primary tracking-widest cursor-pointer">
+        中央整体接骨院
+      </a>
+      <!-- Desktop Nav -->
+      <div class="hidden xl:flex items-center space-x-6">
+        <a onclick="navigateTo('about')" class="nav-link text-on-surface-variant hover:text-secondary cursor-pointer transition-colors text-xs tracking-wider whitespace-nowrap">当院について</a>
+        <a onclick="navigateTo('services')" class="nav-link text-on-surface-variant hover:text-secondary cursor-pointer transition-colors text-xs tracking-wider whitespace-nowrap">施術内容</a>
+        <a onclick="navigateTo('price')" class="nav-link text-on-surface-variant hover:text-secondary cursor-pointer transition-colors text-xs tracking-wider whitespace-nowrap">料金表</a>
+        <a onclick="navigateTo('firstvisit')" class="nav-link text-on-surface-variant hover:text-secondary cursor-pointer transition-colors text-xs tracking-wider whitespace-nowrap">初めての方へ</a>
+        <a onclick="navigateTo('testimonials')" class="nav-link text-on-surface-variant hover:text-secondary cursor-pointer transition-colors text-xs tracking-wider whitespace-nowrap">患者様の声</a>
+        <a onclick="navigateTo('faq')" class="nav-link text-on-surface-variant hover:text-secondary cursor-pointer transition-colors text-xs tracking-wider whitespace-nowrap">よくある質問</a>
+        <a onclick="navigateTo('access')" class="nav-link text-on-surface-variant hover:text-secondary cursor-pointer transition-colors text-xs tracking-wider whitespace-nowrap">アクセス</a>
+      </div>
+      <div class="hidden xl:flex items-center space-x-4">
+        <a class="flex items-center text-primary font-semibold hover:text-secondary transition-colors text-xs whitespace-nowrap" href="tel:019-634-0535">
+          <span class="material-symbols-outlined mr-1 text-base">phone</span>019-634-0535
+        </a>
+        <button onclick="navigateTo('contact')" class="bg-secondary text-on-secondary px-5 py-2 rounded-lg font-headline tracking-widest text-xs hover:opacity-90 transition-all active:scale-95 whitespace-nowrap">
+          ご予約
+        </button>
+      </div>
+      <!-- Mobile Hamburger -->
+      <button class="hamburger xl:hidden flex flex-col space-y-1.5 p-2" onclick="toggleMenu()" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu xl:hidden bg-surface border-t border-outline-variant/20">
+      <div class="px-6 py-4 space-y-1">
+        <a onclick="navigateTo('home');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">トップ</a>
+        <a onclick="navigateTo('about');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">当院について</a>
+        <a onclick="navigateTo('services');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">施術内容</a>
+        <a onclick="navigateTo('price');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">料金表</a>
+        <a onclick="navigateTo('firstvisit');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">初めての方へ</a>
+        <a onclick="navigateTo('testimonials');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">患者様の声</a>
+        <a onclick="navigateTo('faq');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">よくある質問</a>
+        <a onclick="navigateTo('access');closeMenu()" class="block py-3 text-on-surface-variant hover:text-secondary cursor-pointer tracking-wider border-b border-outline-variant/10">アクセス</a>
+        <a onclick="navigateTo('contact');closeMenu()" class="block py-3 text-secondary font-semibold cursor-pointer tracking-wider">ご予約・お問い合わせ</a>
+        <a class="flex items-center py-3 text-primary font-semibold" href="tel:019-634-0535">
+          <span class="material-symbols-outlined mr-2">phone</span>019-634-0535
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: HOME =================== -->
+<!-- ========================================= -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <header class="relative h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img alt="中央整体接骨院 ヒーロー" class="w-full h-full object-cover brightness-[0.6]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7L6BWhfmLLOwu-CqSz2l97prF72RjLKlut6fm3QUpKiPL-eXW62-rAFyeovVUYqP7jQBPucgM1sYgTpwFBGCdjzRCkDoesrxOcj-Lp38hbIwPM0PuV2W-O4eiQFJDmwUyvFnhvZssDZ39j0DDhhJ6wHuPMC-zse7TVwGKaF9Shp7ZARITDer-2fD7wwii6dGm2q6lZz8RWeZU6hQR0N_tCILvgsai8bU-XZHmgJmuZLV0DPxganv6YHIOXLuusQL0zOgNl81fSCiM"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-primary/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 px-6 md:px-24 w-full">
+      <div class="max-w-4xl fade-in">
+        <p class="text-secondary-container font-headline tracking-[0.4em] md:tracking-[0.5em] mb-4 md:mb-6 text-sm md:text-base">CHUO SEITAI SEKKOTSUIN</p>
+        <h1 class="text-4xl md:text-7xl font-headline text-white leading-tight tracking-wider md:tracking-widest mb-6 md:mb-8">
+          からだの声に、<br/>耳をすませて。
+        </h1>
+        <p class="text-base md:text-xl text-stone-200 font-light tracking-wider md:tracking-widest mb-8 md:mb-12 max-w-xl">
+          盛岡で30年、一人ひとりに寄り添う均整術
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button onclick="navigateTo('contact')" class="bg-secondary text-on-secondary px-8 md:px-10 py-4 md:py-5 rounded-lg text-base md:text-lg font-headline tracking-widest hover:bg-secondary/90 transition-all flex items-center justify-center group">
+            ご予約はこちら
+            <span class="material-symbols-outlined ml-3 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </button>
+          <button onclick="navigateTo('firstvisit')" class="border border-white/40 text-white px-8 py-4 rounded-lg font-headline tracking-widest hover:bg-white/10 transition-all text-center">
+            初めての方へ
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-12 right-12 hidden lg:block">
+      <div class="serif-vertical text-white font-headline tracking-[0.8em] text-sm opacity-50">THE SILENT SANCTUARY — EST. 1994</div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/60">
+      <span class="text-xs tracking-widest mb-2">SCROLL</span>
+      <div class="w-px h-8 bg-white/40 animate-pulse"></div>
+    </div>
+  </header>
+
+  <!-- Concept -->
+  <section class="py-20 md:py-32 px-6 md:px-24 bg-surface relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-surface-container-low -z-10 hidden md:block"></div>
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-20">
+      <div class="w-full md:w-1/2 relative observe-fade">
+        <div class="absolute -top-10 -left-6 md:-left-10 text-secondary/10 text-7xl md:text-9xl font-headline select-none">和</div>
+        <img alt="コンセプトイメージ" class="rounded-xl shadow-2xl relative z-10 w-full aspect-[4/5] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOLM4-njKVXNzxF3tEB4S8qq9d4v98R3Q2_1Ai35L2is4HJv9oD6DDt2QtAUrsgAt2ssyfU0JBMBxZOAaTRENyoGLV4HC765EL0TX2Wal_vzY232B33Niz-U2JCBrGCuYucqlm7C7aq5MhTVTm-T50HimLm1ffbOfhB8G1cLZ3cpXdojZGJi8YtFd5b2om8ai-yZgn96oG5ETbUi8H2T84MZT0GojlU2hxIZaNU2GgSimR2XA8pxTEvTvPP4WpDGVMGCawfzjHFNIV"/>
+      </div>
+      <div class="w-full md:w-1/2 observe-fade">
+        <span class="text-secondary font-semibold tracking-widest block mb-4 text-sm">CONCEPT</span>
+        <h2 class="text-3xl md:text-5xl font-headline text-primary mb-8 md:mb-10 leading-snug tracking-wider md:tracking-widest">
+          静寂の中で整う、<br/>本来のあなたへ。
+        </h2>
+        <p class="text-on-surface-variant leading-loose text-base md:text-lg mb-6">
+          日々の喧騒から離れ、自分の身体と向き合う時間。中央整体接骨院では、30年の歴史の中で培った『均整術』を軸に、単なるマッサージではない、根本的な調和を目指します。
+        </p>
+        <p class="text-on-surface-variant leading-loose text-base md:text-lg">
+          骨格・筋肉・内臓のバランスを三位一体で捉え、お一人おひとりの身体の声に耳を傾けながら、最適な施術をご提案いたします。
+        </p>
+        <div class="mt-10 flex items-center space-x-4">
+          <div class="h-px w-16 md:w-20 bg-secondary"></div>
+          <span class="font-headline text-primary tracking-widest text-sm md:text-base">院長　佐藤 健一</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Preview -->
+  <section class="py-20 md:py-32 bg-surface-container-low px-6 md:px-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 md:mb-24 observe-fade">
+        <h2 class="text-3xl md:text-4xl font-headline text-primary tracking-widest mb-4">施術内容</h2>
+        <p class="text-secondary font-label tracking-[0.3em] text-sm uppercase">Services</p>
+        <div class="w-12 h-1 bg-secondary mx-auto mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <div class="bg-surface p-8 md:p-10 rounded-xl group hover:bg-primary transition-all duration-500 observe-fade cursor-pointer" onclick="navigateTo('services')">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-surface-container-highest rounded-full flex items-center justify-center mb-6 md:mb-8 group-hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-primary group-hover:text-white text-2xl md:text-3xl">accessibility_new</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-headline text-primary group-hover:text-white mb-4 md:mb-6 tracking-widest">全身調整コース</h3>
+          <p class="text-on-surface-variant group-hover:text-on-primary-container mb-8 md:mb-10 leading-relaxed text-sm md:text-base">
+            骨格・筋肉・内臓のバランスを三位一体で整えます。全身の調和を取り戻したい方に。
+          </p>
+          <div class="flex items-baseline justify-between border-t border-outline-variant/20 pt-6">
+            <span class="text-sm font-label text-secondary group-hover:text-secondary-fixed-dim tracking-widest">60min</span>
+            <span class="text-xl md:text-2xl font-headline text-primary group-hover:text-white">¥6,000</span>
+          </div>
+        </div>
+        <div class="bg-surface p-8 md:p-10 rounded-xl group hover:bg-primary transition-all duration-500 observe-fade cursor-pointer" onclick="navigateTo('services')">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-surface-container-highest rounded-full flex items-center justify-center mb-6 md:mb-8 group-hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-primary group-hover:text-white text-2xl md:text-3xl">psychology</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-headline text-primary group-hover:text-white mb-4 md:mb-6 tracking-widest">自律神経調整</h3>
+          <p class="text-on-surface-variant group-hover:text-on-primary-container mb-8 md:mb-10 leading-relaxed text-sm md:text-base">
+            頭蓋骨や脊椎の微細な調整により、乱れた自律神経を正常化。深いリラックスをもたらします。
+          </p>
+          <div class="flex items-baseline justify-between border-t border-outline-variant/20 pt-6">
+            <span class="text-sm font-label text-secondary group-hover:text-secondary-fixed-dim tracking-widest">75min</span>
+            <span class="text-xl md:text-2xl font-headline text-primary group-hover:text-white">¥7,500</span>
+          </div>
+        </div>
+        <div class="bg-surface p-8 md:p-10 rounded-xl group hover:bg-primary transition-all duration-500 observe-fade cursor-pointer" onclick="navigateTo('services')">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-surface-container-highest rounded-full flex items-center justify-center mb-6 md:mb-8 group-hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined text-primary group-hover:text-white text-2xl md:text-3xl">pregnant_woman</span>
+          </div>
+          <h3 class="text-xl md:text-2xl font-headline text-primary group-hover:text-white mb-4 md:mb-6 tracking-widest">産後骨盤矯正</h3>
+          <p class="text-on-surface-variant group-hover:text-on-primary-container mb-8 md:mb-10 leading-relaxed text-sm md:text-base">
+            出産後のデリケートな身体を優しくケア。元の健やかな状態への回復をサポート。
+          </p>
+          <div class="flex items-baseline justify-between border-t border-outline-variant/20 pt-6">
+            <span class="text-sm font-label text-secondary group-hover:text-secondary-fixed-dim tracking-widest">50min</span>
+            <span class="text-xl md:text-2xl font-headline text-primary group-hover:text-white">¥5,500</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-12 md:mt-16">
+        <button onclick="navigateTo('services')" class="border border-primary-container text-primary px-8 py-3 rounded-lg font-headline tracking-widest hover:bg-primary hover:text-white transition-all inline-flex items-center text-sm">
+          すべての施術を見る
+          <span class="material-symbols-outlined ml-2 text-lg">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial Preview -->
+  <section class="py-20 md:py-32 px-6 md:px-24 bg-surface">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 observe-fade">
+        <h2 class="text-3xl md:text-4xl font-headline text-primary tracking-widest mb-4">患者様の声</h2>
+        <p class="text-secondary font-label tracking-[0.3em] text-sm uppercase">Testimonials</p>
+        <div class="w-12 h-1 bg-secondary mx-auto mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 observe-fade">
+        <div class="bg-surface-container-low p-8 md:p-10 rounded-xl relative">
+          <span class="text-6xl text-secondary/20 font-headline absolute top-4 left-6">"</span>
+          <p class="text-on-surface-variant leading-loose mt-6 mb-6 text-sm md:text-base">
+            長年の腰痛で整形外科にも通いましたが改善せず。こちらで全身の調整をしていただいてから、3回目の施術で劇的に改善しました。根本的に身体を見てくださるのが本当にありがたいです。
+          </p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">K</div>
+            <div>
+              <p class="font-headline text-primary text-sm">K.S 様</p>
+              <p class="text-xs text-on-surface-variant">50代女性・腰痛</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-surface-container-low p-8 md:p-10 rounded-xl relative">
+          <span class="text-6xl text-secondary/20 font-headline absolute top-4 left-6">"</span>
+          <p class="text-on-surface-variant leading-loose mt-6 mb-6 text-sm md:text-base">
+            産後の骨盤の歪みが気になり来院しました。先生の丁寧な説明と優しい施術で安心して通えています。子連れOKなのも助かります。体調も良くなり、育児が楽になりました。
+          </p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">M</div>
+            <div>
+              <p class="font-headline text-primary text-sm">M.T 様</p>
+              <p class="text-xs text-on-surface-variant">30代女性・産後骨盤矯正</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-12">
+        <button onclick="navigateTo('testimonials')" class="border border-primary-container text-primary px-8 py-3 rounded-lg font-headline tracking-widest hover:bg-primary hover:text-white transition-all inline-flex items-center text-sm">
+          もっと見る
+          <span class="material-symbols-outlined ml-2 text-lg">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Access Preview -->
+  <section class="py-20 md:py-32 px-6 md:px-24 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 md:gap-16">
+      <div class="lg:w-1/3 observe-fade">
+        <h2 class="text-3xl md:text-4xl font-headline text-primary tracking-widest mb-8 md:mb-12">アクセス</h2>
+        <div class="space-y-6 md:space-y-8">
+          <div>
+            <h4 class="text-secondary font-headline mb-2 tracking-widest text-sm">所在地</h4>
+            <p class="text-on-surface-variant text-sm">〒020-0000 岩手県盛岡市茶畑1-1-1</p>
+          </div>
+          <div>
+            <h4 class="text-secondary font-headline mb-2 tracking-widest text-sm">営業時間</h4>
+            <p class="text-on-surface-variant text-sm">9:00〜12:00 / 14:00〜19:00</p>
+            <p class="text-xs text-on-surface-variant/60 mt-1">※完全予約制</p>
+          </div>
+          <div>
+            <h4 class="text-secondary font-headline mb-2 tracking-widest text-sm">定休日</h4>
+            <p class="text-on-surface-variant text-sm">日曜日・祝祭日</p>
+          </div>
+          <div class="pt-4">
+            <a class="inline-flex items-center justify-center w-full bg-primary text-white py-4 md:py-5 rounded-lg text-lg font-headline tracking-widest hover:bg-primary-container transition-all" href="tel:019-634-0535">
+              <span class="material-symbols-outlined mr-2">call</span>019-634-0535
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="lg:w-2/3 observe-fade">
+        <div class="h-[350px] md:h-[450px] rounded-xl overflow-hidden">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d49583.75!2d141.1!3d39.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f857892be82a4a3%3A0x14e7b1e2e9fe1e0b!2z55ub5bKh5biC!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-xl"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 md:py-28 bg-primary text-center px-6">
+    <div class="max-w-3xl mx-auto observe-fade">
+      <h2 class="text-3xl md:text-4xl font-headline text-white tracking-widest mb-6">まずはお気軽にご相談ください</h2>
+      <p class="text-on-primary-container mb-10 leading-relaxed text-sm md:text-base">
+        お身体のお悩み、ご不明な点など、何でもお気軽にご連絡ください。<br class="hidden md:block"/>完全予約制のため、事前のご連絡をお願いいたします。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:019-634-0535" class="bg-secondary text-on-secondary px-10 py-4 rounded-lg font-headline tracking-widest hover:opacity-90 transition-all inline-flex items-center justify-center">
+          <span class="material-symbols-outlined mr-2">call</span>019-634-0535
+        </a>
+        <button onclick="navigateTo('contact')" class="border border-white/40 text-white px-10 py-4 rounded-lg font-headline tracking-widest hover:bg-white/10 transition-all">
+          お問い合わせフォーム
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: ABOUT ================== -->
+<!-- ========================================= -->
+<div id="page-about" class="page">
+  <!-- Hero -->
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">ABOUT US</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">当院について</h1>
+    </div>
+  </div>
+
+  <!-- Philosophy -->
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+      <div class="w-full md:w-1/2 observe-fade">
+        <img alt="院内の様子" class="rounded-xl shadow-lg w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOLM4-njKVXNzxF3tEB4S8qq9d4v98R3Q2_1Ai35L2is4HJv9oD6DDt2QtAUrsgAt2ssyfU0JBMBxZOAaTRENyoGLV4HC765EL0TX2Wal_vzY232B33Niz-U2JCBrGCuYucqlm7C7aq5MhTVTm-T50HimLm1ffbOfhB8G1cLZ3cpXdojZGJi8YtFd5b2om8ai-yZgn96oG5ETbUi8H2T84MZT0GojlU2hxIZaNU2GgSimR2XA8pxTEvTvPP4WpDGVMGCawfzjHFNIV"/>
+      </div>
+      <div class="w-full md:w-1/2 observe-fade">
+        <span class="text-secondary font-semibold tracking-widest block mb-4 text-sm">PHILOSOPHY</span>
+        <h2 class="text-3xl md:text-4xl font-headline text-primary tracking-widest leading-snug mb-8">
+          「治す」のではなく、<br/>「整える」ということ。
+        </h2>
+        <p class="text-on-surface-variant leading-loose mb-6">
+          私たちは、痛みや不調は身体からの「メッセージ」だと考えています。その声を無理に黙らせるのではなく、なぜその声が上がっているのかを丁寧に紐解いていく。それが中央整体接骨院の施術哲学です。
+        </p>
+        <p class="text-on-surface-variant leading-loose mb-6">
+          1994年の開院以来、私たちは「均整術」という伝統的な手技を軸に、身体の構造と機能の調和を追求してまいりました。一時的な症状の緩和ではなく、身体本来が持つ治癒力を最大限に引き出すことを目指しています。
+        </p>
+        <p class="text-on-surface-variant leading-loose">
+          お一人おひとりの身体は異なります。マニュアル通りの施術ではなく、その日、その瞬間のあなたの身体と対話しながら、最適なアプローチをご提案いたします。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Director -->
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 observe-fade">
+        <h2 class="text-3xl md:text-4xl font-headline text-primary tracking-widest mb-4">院長紹介</h2>
+        <p class="text-secondary font-label tracking-[0.3em] text-sm uppercase">Director</p>
+        <div class="w-12 h-1 bg-secondary mx-auto mt-6"></div>
+      </div>
+      <div class="flex flex-col md:flex-row gap-12 items-center max-w-5xl mx-auto observe-fade">
+        <div class="w-full md:w-2/5">
+          <div class="aspect-[3/4] bg-surface-container-highest rounded-xl overflow-hidden">
+            <img alt="院長 佐藤健一" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9nR4FRtM8aE4EW-t0h6qb_gyKxG-hN8xkPhthM105UAx13mf5oqpjeG_G7qw-PfBMe77U2sJ9d9YY-WHMYyfeXICePiYEvPoY5NyXQO8_KaPGIWICp9I4GabTumKD3NAXmqyOOEiwPsxm2KNmxt4FMS7jmt-fnkK60C9RISyZIDwJzoSPIjmdyd3r1KP4b2QDyP6hztli9tperV7ent4vw-XD-Fy0E6EIU4HQM10U8YhltqVYB8qBKe2KgT5dPTvecnyr0QDPb-uO"/>
+          </div>
+        </div>
+        <div class="w-full md:w-3/5">
+          <h3 class="text-2xl md:text-3xl font-headline text-primary tracking-widest mb-2">佐藤 健一</h3>
+          <p class="text-secondary text-sm tracking-widest mb-6">Kenichi Sato</p>
+          <div class="space-y-4 text-on-surface-variant leading-loose text-sm md:text-base">
+            <p>1994年、盛岡市に中央整体接骨院を開院。柔道整復師の資格を取得後、均整術の研鑽を積み、独自の「三位一体調整法」を確立。</p>
+            <p>骨格・筋肉・内臓の3つの視点から身体を総合的に捉え、根本的な改善を目指す施術を30年以上にわたり実践しています。</p>
+            <p>「患者さまの身体の声に耳を傾け、その方にとって最善の調整を行う」を信条に、一回一回の施術に全力を注いでいます。</p>
+          </div>
+          <div class="mt-8 space-y-2">
+            <p class="text-sm text-on-surface-variant"><span class="text-secondary mr-2">■</span>柔道整復師（国家資格）</p>
+            <p class="text-sm text-on-surface-variant"><span class="text-secondary mr-2">■</span>身体均整師</p>
+            <p class="text-sm text-on-surface-variant"><span class="text-secondary mr-2">■</span>日本均整師会 正会員</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16 observe-fade">
+        <h2 class="text-3xl md:text-4xl font-headline text-primary tracking-widest mb-4">沿革</h2>
+        <p class="text-secondary font-label tracking-[0.3em] text-sm uppercase">History</p>
+        <div class="w-12 h-1 bg-secondary mx-auto mt-6"></div>
+      </div>
+      <div class="border-l-2 border-secondary/30 pl-8 space-y-10 observe-fade">
+        <div class="timeline-dot"><p class="text-secondary font-headline tracking-widest text-sm mb-1">1994</p><p class="text-on-surface-variant">盛岡市茶畑に中央整体接骨院を開院</p></div>
+        <div class="timeline-dot"><p class="text-secondary font-headline tracking-widest text-sm mb-1">2002</p><p class="text-on-surface-variant">均整術研究会にて技術発表。独自の三位一体調整法を確立</p></div>
+        <div class="timeline-dot"><p class="text-secondary font-headline tracking-widest text-sm mb-1">2010</p><p class="text-on-surface-variant">院内リニューアル。完全個室化により、よりリラックスできる空間へ</p></div>
+        <div class="timeline-dot"><p class="text-secondary font-headline tracking-widest text-sm mb-1">2018</p><p class="text-on-surface-variant">産後骨盤矯正コースを新設。キッズスペースも完備</p></div>
+        <div class="timeline-dot"><p class="text-secondary font-headline tracking-widest text-sm mb-1">2024</p><p class="text-on-surface-variant">開院30周年を迎える</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinic Features -->
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 observe-fade">
+        <h2 class="text-3xl md:text-4xl font-headline text-primary tracking-widest mb-4">当院の特徴</h2>
+        <p class="text-secondary font-label tracking-[0.3em] text-sm uppercase">Features</p>
+        <div class="w-12 h-1 bg-secondary mx-auto mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 observe-fade">
+        <div class="text-center p-8">
+          <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="material-symbols-outlined text-secondary text-3xl">verified</span>
+          </div>
+          <h3 class="font-headline text-primary text-lg tracking-widest mb-4">30年の実績</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">1994年の開院以来、延べ5万人以上の患者様の施術実績。豊富な経験に裏打ちされた確かな技術。</p>
+        </div>
+        <div class="text-center p-8">
+          <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="material-symbols-outlined text-secondary text-3xl">spa</span>
+          </div>
+          <h3 class="font-headline text-primary text-lg tracking-widest mb-4">完全個室</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">プライバシーに配慮した完全個室。他の患者様を気にすることなく、リラックスして施術を受けられます。</p>
+        </div>
+        <div class="text-center p-8">
+          <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="material-symbols-outlined text-secondary text-3xl">child_care</span>
+          </div>
+          <h3 class="font-headline text-primary text-lg tracking-widest mb-4">お子様連れOK</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">キッズスペース完備。産後のママさんも安心してお通いいただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: SERVICES =============== -->
+<!-- ========================================= -->
+<div id="page-services" class="page">
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">SERVICES</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">施術内容</h1>
+    </div>
+  </div>
+
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-5xl mx-auto space-y-16 md:space-y-24">
+      <!-- Service 1 -->
+      <div class="flex flex-col md:flex-row gap-10 items-start observe-fade">
+        <div class="w-full md:w-2/5">
+          <div class="bg-surface-container-low rounded-xl p-8 md:p-10 text-center">
+            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-secondary text-4xl">accessibility_new</span>
+            </div>
+            <h3 class="text-2xl font-headline text-primary tracking-widest mb-4">全身調整コース</h3>
+            <div class="flex items-baseline justify-center gap-4">
+              <span class="text-sm text-on-surface-variant">60分</span>
+              <span class="text-3xl font-headline text-primary">¥6,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-3/5">
+          <h4 class="text-lg font-headline text-primary tracking-widest mb-4">こんな方におすすめ</h4>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>慢性的な肩こり・腰痛にお悩みの方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>姿勢の崩れが気になる方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>全身の疲労感が取れない方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>定期的なメンテナンスをしたい方</li>
+          </ul>
+          <p class="text-on-surface-variant leading-loose text-sm">
+            骨格・筋肉・内臓のバランスを三位一体で調整する、当院の基本コースです。全身の歪みを丁寧にチェックし、手技による調整で身体の調和を取り戻します。初回の方はカウンセリングを含め90分程度お時間をいただきます。
+          </p>
+        </div>
+      </div>
+
+      <div class="h-px bg-outline-variant/20"></div>
+
+      <!-- Service 2 -->
+      <div class="flex flex-col md:flex-row gap-10 items-start observe-fade">
+        <div class="w-full md:w-2/5">
+          <div class="bg-surface-container-low rounded-xl p-8 md:p-10 text-center">
+            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-secondary text-4xl">psychology</span>
+            </div>
+            <h3 class="text-2xl font-headline text-primary tracking-widest mb-4">自律神経調整</h3>
+            <div class="flex items-baseline justify-center gap-4">
+              <span class="text-sm text-on-surface-variant">75分</span>
+              <span class="text-3xl font-headline text-primary">¥7,500</span>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-3/5">
+          <h4 class="text-lg font-headline text-primary tracking-widest mb-4">こんな方におすすめ</h4>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>不眠・睡眠の質が悪い方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>頭痛・めまいでお悩みの方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>ストレス・緊張が強い方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>胃腸の不調が続く方</li>
+          </ul>
+          <p class="text-on-surface-variant leading-loose text-sm">
+            頭蓋骨や脊椎への微細なアプローチにより、自律神経のバランスを整えます。交感神経と副交感神経の切り替えがスムーズになることで、深いリラクゼーションと内臓機能の改善が期待できます。
+          </p>
+        </div>
+      </div>
+
+      <div class="h-px bg-outline-variant/20"></div>
+
+      <!-- Service 3 -->
+      <div class="flex flex-col md:flex-row gap-10 items-start observe-fade">
+        <div class="w-full md:w-2/5">
+          <div class="bg-surface-container-low rounded-xl p-8 md:p-10 text-center">
+            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-secondary text-4xl">pregnant_woman</span>
+            </div>
+            <h3 class="text-2xl font-headline text-primary tracking-widest mb-4">産後骨盤矯正</h3>
+            <div class="flex items-baseline justify-center gap-4">
+              <span class="text-sm text-on-surface-variant">50分</span>
+              <span class="text-3xl font-headline text-primary">¥5,500</span>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-3/5">
+          <h4 class="text-lg font-headline text-primary tracking-widest mb-4">こんな方におすすめ</h4>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>産後の骨盤の開きが気になる方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>産後の腰痛・恥骨痛がある方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>体型の戻りが気になる方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>尿漏れなどの産後トラブル</li>
+          </ul>
+          <p class="text-on-surface-variant leading-loose text-sm">
+            出産後に開いた骨盤を優しく本来の位置へ戻す施術です。産後1ヶ月検診後から対応可能。お子様連れでもお気軽にお越しください。キッズスペース完備。
+          </p>
+        </div>
+      </div>
+
+      <div class="h-px bg-outline-variant/20"></div>
+
+      <!-- Service 4 -->
+      <div class="flex flex-col md:flex-row gap-10 items-start observe-fade">
+        <div class="w-full md:w-2/5">
+          <div class="bg-surface-container-low rounded-xl p-8 md:p-10 text-center">
+            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-secondary text-4xl">sports_martial_arts</span>
+            </div>
+            <h3 class="text-2xl font-headline text-primary tracking-widest mb-4">スポーツ整体</h3>
+            <div class="flex items-baseline justify-center gap-4">
+              <span class="text-sm text-on-surface-variant">60分</span>
+              <span class="text-3xl font-headline text-primary">¥6,500</span>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-3/5">
+          <h4 class="text-lg font-headline text-primary tracking-widest mb-4">こんな方におすすめ</h4>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>スポーツによる怪我のケア</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>パフォーマンス向上を目指す方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>試合前後のコンディショニング</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>運動後の疲労回復</li>
+          </ul>
+          <p class="text-on-surface-variant leading-loose text-sm">
+            アスリートやスポーツ愛好家向けの専門コース。競技特有の身体の使い方を理解した上で、筋肉・関節のバランスを最適化します。怪我の予防からリハビリまで、幅広くサポートいたします。
+          </p>
+        </div>
+      </div>
+
+      <div class="h-px bg-outline-variant/20"></div>
+
+      <!-- Service 5 -->
+      <div class="flex flex-col md:flex-row gap-10 items-start observe-fade">
+        <div class="w-full md:w-2/5">
+          <div class="bg-surface-container-low rounded-xl p-8 md:p-10 text-center">
+            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-secondary text-4xl">face</span>
+            </div>
+            <h3 class="text-2xl font-headline text-primary tracking-widest mb-4">小顔・美容整体</h3>
+            <div class="flex items-baseline justify-center gap-4">
+              <span class="text-sm text-on-surface-variant">45分</span>
+              <span class="text-3xl font-headline text-primary">¥5,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-3/5">
+          <h4 class="text-lg font-headline text-primary tracking-widest mb-4">こんな方におすすめ</h4>
+          <ul class="space-y-2 mb-6">
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>顔の歪み・左右差が気になる方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>顎関節の違和感がある方</li>
+            <li class="flex items-start text-on-surface-variant text-sm"><span class="material-symbols-outlined text-secondary mr-2 text-lg mt-0.5">check_circle</span>フェイスラインのたるみが気になる方</li>
+          </ul>
+          <p class="text-on-surface-variant leading-loose text-sm">
+            頭蓋骨の微調整と顔周りの筋肉の緊張を緩和することで、自然な小顔効果とリフトアップを実現。顎関節症の改善にも効果的です。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20 bg-primary text-center px-6">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-headline text-white tracking-widest mb-6">施術のご予約</h2>
+      <p class="text-on-primary-container mb-8 text-sm">どのコースが最適かわからない場合も、お気軽にご相談ください。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:019-634-0535" class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-headline tracking-widest hover:opacity-90 transition-all inline-flex items-center justify-center">
+          <span class="material-symbols-outlined mr-2">call</span>019-634-0535
+        </a>
+        <button onclick="navigateTo('contact')" class="border border-white/40 text-white px-8 py-4 rounded-lg font-headline tracking-widest hover:bg-white/10 transition-all">
+          お問い合わせ
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: PRICE ================== -->
+<!-- ========================================= -->
+<div id="page-price" class="page">
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">PRICE</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">料金表</h1>
+    </div>
+  </div>
+
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-4xl mx-auto">
+      <div class="observe-fade">
+        <h3 class="text-xl font-headline text-primary tracking-widest mb-8 flex items-center">
+          <span class="material-symbols-outlined text-secondary mr-3">healing</span>施術メニュー
+        </h3>
+        <div class="bg-surface-container-low rounded-xl overflow-hidden">
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5 border-b border-outline-variant/10">
+            <div>
+              <p class="font-headline text-primary tracking-wider">全身調整コース</p>
+              <p class="text-xs text-on-surface-variant mt-1">60分 / 初回は90分（カウンセリング込み）</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥6,000</span>
+          </div>
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5 border-b border-outline-variant/10">
+            <div>
+              <p class="font-headline text-primary tracking-wider">自律神経調整</p>
+              <p class="text-xs text-on-surface-variant mt-1">75分</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥7,500</span>
+          </div>
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5 border-b border-outline-variant/10">
+            <div>
+              <p class="font-headline text-primary tracking-wider">産後骨盤矯正</p>
+              <p class="text-xs text-on-surface-variant mt-1">50分</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥5,500</span>
+          </div>
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5 border-b border-outline-variant/10">
+            <div>
+              <p class="font-headline text-primary tracking-wider">スポーツ整体</p>
+              <p class="text-xs text-on-surface-variant mt-1">60分</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥6,500</span>
+          </div>
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5">
+            <div>
+              <p class="font-headline text-primary tracking-wider">小顔・美容整体</p>
+              <p class="text-xs text-on-surface-variant mt-1">45分</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥5,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 observe-fade">
+        <h3 class="text-xl font-headline text-primary tracking-widest mb-8 flex items-center">
+          <span class="material-symbols-outlined text-secondary mr-3">loyalty</span>回数券・お得なプラン
+        </h3>
+        <div class="bg-surface-container-low rounded-xl overflow-hidden">
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5 border-b border-outline-variant/10">
+            <div>
+              <p class="font-headline text-primary tracking-wider">5回回数券（全身調整）</p>
+              <p class="text-xs text-on-surface-variant mt-1">有効期限3ヶ月 / 1回あたり¥5,400</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥27,000</span>
+          </div>
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5 border-b border-outline-variant/10">
+            <div>
+              <p class="font-headline text-primary tracking-wider">10回回数券（全身調整）</p>
+              <p class="text-xs text-on-surface-variant mt-1">有効期限6ヶ月 / 1回あたり¥5,000</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥50,000</span>
+          </div>
+          <div class="price-row flex justify-between items-center px-6 md:px-8 py-5">
+            <div>
+              <p class="font-headline text-primary tracking-wider">産後ケアプログラム（6回）</p>
+              <p class="text-xs text-on-surface-variant mt-1">有効期限4ヶ月 / 1回あたり¥4,800</p>
+            </div>
+            <span class="text-xl font-headline text-primary whitespace-nowrap ml-4">¥28,800</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-secondary/5 rounded-xl p-6 md:p-8 observe-fade">
+        <h4 class="font-headline text-primary tracking-widest mb-4 flex items-center">
+          <span class="material-symbols-outlined text-secondary mr-2">info</span>料金に関するご案内
+        </h4>
+        <ul class="space-y-2 text-sm text-on-surface-variant">
+          <li>・表示価格はすべて税込です</li>
+          <li>・初回はカウンセリング料込みで、通常より30分ほど長くお時間をいただきます</li>
+          <li>・お支払いは現金のみとなります</li>
+          <li>・健康保険適用外の自由診療となります</li>
+          <li>・キャンセルは前日までにご連絡ください</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: FIRST VISIT ============ -->
+<!-- ========================================= -->
+<div id="page-firstvisit" class="page">
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">FIRST VISIT</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">初めての方へ</h1>
+    </div>
+  </div>
+
+  <!-- Flow -->
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16 observe-fade">
+        <h2 class="text-2xl md:text-3xl font-headline text-primary tracking-widest mb-4">ご来院の流れ</h2>
+        <p class="text-on-surface-variant text-sm">初めてご来院される方は、以下の流れで施術を行います。</p>
+      </div>
+      <div class="space-y-0 observe-fade">
+        <div class="flex gap-6 md:gap-8">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-headline text-lg shrink-0">1</div>
+            <div class="w-px h-full bg-secondary/20 my-2"></div>
+          </div>
+          <div class="pb-10">
+            <h3 class="font-headline text-primary tracking-widest text-lg mb-2">ご予約</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">お電話（019-634-0535）にてご予約ください。完全予約制のため、事前のご連絡をお願いいたします。ご希望の日時・症状をお伝えください。</p>
+          </div>
+        </div>
+        <div class="flex gap-6 md:gap-8">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-headline text-lg shrink-0">2</div>
+            <div class="w-px h-full bg-secondary/20 my-2"></div>
+          </div>
+          <div class="pb-10">
+            <h3 class="font-headline text-primary tracking-widest text-lg mb-2">ご来院・受付</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">ご予約時間の10分前にお越しください。問診票をご記入いただきます。動きやすい服装でお越しいただくか、着替えをご持参ください。</p>
+          </div>
+        </div>
+        <div class="flex gap-6 md:gap-8">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-headline text-lg shrink-0">3</div>
+            <div class="w-px h-full bg-secondary/20 my-2"></div>
+          </div>
+          <div class="pb-10">
+            <h3 class="font-headline text-primary tracking-widest text-lg mb-2">カウンセリング</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">お身体の状態、お悩み、生活習慣などを丁寧にお伺いします。気になることは何でもお気軽にお話しください。約20分ほどお時間をいただきます。</p>
+          </div>
+        </div>
+        <div class="flex gap-6 md:gap-8">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-headline text-lg shrink-0">4</div>
+            <div class="w-px h-full bg-secondary/20 my-2"></div>
+          </div>
+          <div class="pb-10">
+            <h3 class="font-headline text-primary tracking-widest text-lg mb-2">検査・施術</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">身体の歪みや筋肉の状態を検査した上で、お一人おひとりに合わせた施術を行います。痛みの少ない、ソフトな手技を心がけています。</p>
+          </div>
+        </div>
+        <div class="flex gap-6 md:gap-8">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-headline text-lg shrink-0">5</div>
+          </div>
+          <div class="pb-4">
+            <h3 class="font-headline text-primary tracking-widest text-lg mb-2">アフターケア・次回予約</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed">施術後の身体の変化をご説明し、日常生活でのアドバイスをお伝えします。最適な通院ペースをご提案いたしますが、無理な来院の勧めは一切いたしません。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to bring -->
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface-container-low">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16 observe-fade">
+        <h2 class="text-2xl md:text-3xl font-headline text-primary tracking-widest mb-4">持ち物・注意事項</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 observe-fade">
+        <div class="bg-surface p-8 rounded-xl">
+          <h3 class="font-headline text-primary tracking-widest mb-4 flex items-center">
+            <span class="material-symbols-outlined text-secondary mr-2">checkroom</span>お持ち物
+          </h3>
+          <ul class="space-y-3 text-sm text-on-surface-variant">
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">check</span>動きやすい服装（またはお着替え）</li>
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">check</span>フェイスタオル</li>
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">check</span>健康保険証（初回のみ）</li>
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">check</span>紹介状・検査結果（お持ちの方）</li>
+          </ul>
+        </div>
+        <div class="bg-surface p-8 rounded-xl">
+          <h3 class="font-headline text-primary tracking-widest mb-4 flex items-center">
+            <span class="material-symbols-outlined text-secondary mr-2">warning</span>ご注意事項
+          </h3>
+          <ul class="space-y-3 text-sm text-on-surface-variant">
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">info</span>施術前2時間以内の食事はお避けください</li>
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">info</span>飲酒後の施術はお断りしております</li>
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">info</span>妊娠中の方は事前にお知らせください</li>
+            <li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-2 text-lg">info</span>キャンセルは前日までにご連絡ください</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20 bg-primary text-center px-6">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-headline text-white tracking-widest mb-6">ご予約をお待ちしております</h2>
+      <p class="text-on-primary-container mb-8 text-sm">お気軽にお電話ください。丁寧にご対応いたします。</p>
+      <a href="tel:019-634-0535" class="bg-secondary text-on-secondary px-10 py-4 rounded-lg font-headline tracking-widest hover:opacity-90 transition-all inline-flex items-center">
+        <span class="material-symbols-outlined mr-2">call</span>019-634-0535
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: TESTIMONIALS =========== -->
+<!-- ========================================= -->
+<div id="page-testimonials" class="page">
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">TESTIMONIALS</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">患者様の声</h1>
+    </div>
+  </div>
+
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-surface-container-low p-8 rounded-xl relative observe-fade">
+          <div class="flex mb-3"><span class="text-secondary">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="text-on-surface-variant leading-loose mb-6 text-sm">長年の腰痛で整形外科にも通いましたが改善せず。こちらで全身の調整をしていただいてから、3回目の施術で劇的に改善しました。根本的に身体を見てくださるのが本当にありがたいです。</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">K</div>
+            <div><p class="font-headline text-primary text-sm">K.S 様</p><p class="text-xs text-on-surface-variant">50代女性・腰痛</p></div>
+          </div>
+        </div>
+        <div class="bg-surface-container-low p-8 rounded-xl relative observe-fade">
+          <div class="flex mb-3"><span class="text-secondary">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="text-on-surface-variant leading-loose mb-6 text-sm">産後の骨盤の歪みが気になり来院しました。先生の丁寧な説明と優しい施術で安心して通えています。子連れOKなのも助かります。体調も良くなり、育児が楽になりました。</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">M</div>
+            <div><p class="font-headline text-primary text-sm">M.T 様</p><p class="text-xs text-on-surface-variant">30代女性・産後骨盤矯正</p></div>
+          </div>
+        </div>
+        <div class="bg-surface-container-low p-8 rounded-xl relative observe-fade">
+          <div class="flex mb-3"><span class="text-secondary">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="text-on-surface-variant leading-loose mb-6 text-sm">デスクワークによる慢性的な肩こりと頭痛に悩んでいましたが、自律神経調整を受けてから、眠りが深くなり、朝の目覚めが全然違います。月1回のメンテナンスが楽しみです。</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">T</div>
+            <div><p class="font-headline text-primary text-sm">T.Y 様</p><p class="text-xs text-on-surface-variant">40代男性・肩こり・頭痛</p></div>
+          </div>
+        </div>
+        <div class="bg-surface-container-low p-8 rounded-xl relative observe-fade">
+          <div class="flex mb-3"><span class="text-secondary">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="text-on-surface-variant leading-loose mb-6 text-sm">高校生の息子がサッカーで膝を痛めてお世話になりました。丁寧な検査で原因をしっかり見極めてくださり、数回の施術で競技復帰できました。スポーツをする子供にもおすすめです。</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">A</div>
+            <div><p class="font-headline text-primary text-sm">A.N 様</p><p class="text-xs text-on-surface-variant">40代女性（息子様・スポーツ整体）</p></div>
+          </div>
+        </div>
+        <div class="bg-surface-container-low p-8 rounded-xl relative observe-fade">
+          <div class="flex mb-3"><span class="text-secondary">&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+          <p class="text-on-surface-variant leading-loose mb-6 text-sm">不眠症で薬に頼っていましたが、こちらの自律神経調整を続けるうちに、自然と眠れるようになりました。身体だけでなく、心も軽くなった気がします。先生に感謝です。</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">H</div>
+            <div><p class="font-headline text-primary text-sm">H.K 様</p><p class="text-xs text-on-surface-variant">60代男性・不眠</p></div>
+          </div>
+        </div>
+        <div class="bg-surface-container-low p-8 rounded-xl relative observe-fade">
+          <div class="flex mb-3"><span class="text-secondary">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          <p class="text-on-surface-variant leading-loose mb-6 text-sm">友人の紹介で初めて整体に行きました。今まで整体は「バキバキ」のイメージでしたが、こちらはとてもソフトで驚きました。施術後は身体がスーッと軽くなり、リピート確定です。</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-headline text-sm mr-3">R</div>
+            <div><p class="font-headline text-primary text-sm">R.I 様</p><p class="text-xs text-on-surface-variant">20代女性・全身調整</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: FAQ ==================== -->
+<!-- ========================================= -->
+<div id="page-faq" class="page">
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">FAQ</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">よくある質問</h1>
+    </div>
+  </div>
+
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">予約なしでも受けられますか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">当院は完全予約制となっております。お電話（019-634-0535）にてご予約をお願いいたします。当日予約も空きがあれば可能ですので、お気軽にお問い合わせください。</p></div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">保険は使えますか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">当院の施術は健康保険適用外の自由診療となります。その分、時間をかけて丁寧に根本的な調整を行います。</p></div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">施術は痛くないですか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">当院の施術はソフトな手技を基本としており、「バキバキ」するような施術は行いません。お身体の状態に合わせて力加減を調整いたしますので、ご安心ください。施術中に痛みを感じた場合は遠慮なくお申し付けください。</p></div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">どのくらいの頻度で通えばいいですか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">症状や状態により個人差がありますが、最初は週1回程度、症状が改善してきたら2週間に1回、月1回とペースを空けていくのが一般的です。無理な来院の勧めは一切いたしません。</p></div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">子供を連れて行っても大丈夫ですか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">はい、お子様連れ大歓迎です。キッズスペースを完備しておりますので、産後のママさんも安心してお越しいただけます。ご予約の際にお子様連れの旨をお伝えください。</p></div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">駐車場はありますか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">はい、敷地内に3台分の駐車スペースをご用意しております。</p></div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">どんな服装で行けばいいですか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">動きやすい服装でお越しください。ジーンズやタイトなスカートは施術がしづらい場合があります。お着替えをご持参いただいても構いません。</p></div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl overflow-hidden observe-fade">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 md:px-8 py-5 flex justify-between items-center">
+          <span class="font-headline text-primary tracking-wider text-sm md:text-base pr-4">妊娠中でも施術を受けられますか？</span>
+          <span class="material-symbols-outlined text-secondary transition-transform shrink-0">expand_more</span>
+        </button>
+        <div class="faq-answer px-6 md:px-8"><p class="pb-5 text-on-surface-variant text-sm leading-relaxed">安定期に入られた方であれば、マタニティ向けの施術が可能です。ただし、かかりつけの産婦人科医にご相談の上、ご来院ください。ご予約の際に妊娠中であることを必ずお伝えください。</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: ACCESS ================= -->
+<!-- ========================================= -->
+<div id="page-access" class="page">
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">ACCESS</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">アクセス</h1>
+    </div>
+  </div>
+
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 md:gap-16">
+      <div class="lg:w-2/5 observe-fade">
+        <h2 class="text-2xl md:text-3xl font-headline text-primary tracking-widest mb-8">中央整体接骨院</h2>
+        <div class="space-y-6">
+          <div class="flex items-start">
+            <span class="material-symbols-outlined text-secondary mr-3 mt-1">location_on</span>
+            <div><h4 class="text-sm font-semibold text-primary mb-1">所在地</h4><p class="text-on-surface-variant text-sm">〒020-0000 岩手県盛岡市茶畑1-1-1</p></div>
+          </div>
+          <div class="flex items-start">
+            <span class="material-symbols-outlined text-secondary mr-3 mt-1">schedule</span>
+            <div>
+              <h4 class="text-sm font-semibold text-primary mb-1">営業時間</h4>
+              <table class="text-sm text-on-surface-variant">
+                <tr><td class="pr-4 py-0.5">月〜金</td><td>9:00〜12:00 / 14:00〜19:00</td></tr>
+                <tr><td class="pr-4 py-0.5">土曜日</td><td>9:00〜12:00 / 14:00〜17:00</td></tr>
+                <tr><td class="pr-4 py-0.5">日・祝</td><td class="text-error">休診</td></tr>
+              </table>
+              <p class="text-xs text-on-surface-variant/60 mt-2">※完全予約制</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <span class="material-symbols-outlined text-secondary mr-3 mt-1">call</span>
+            <div><h4 class="text-sm font-semibold text-primary mb-1">電話番号</h4><a href="tel:019-634-0535" class="text-primary font-headline tracking-widest hover:text-secondary transition-colors">019-634-0535</a></div>
+          </div>
+          <div class="flex items-start">
+            <span class="material-symbols-outlined text-secondary mr-3 mt-1">local_parking</span>
+            <div><h4 class="text-sm font-semibold text-primary mb-1">駐車場</h4><p class="text-on-surface-variant text-sm">敷地内に3台完備（無料）</p></div>
+          </div>
+          <div class="flex items-start">
+            <span class="material-symbols-outlined text-secondary mr-3 mt-1">train</span>
+            <div>
+              <h4 class="text-sm font-semibold text-primary mb-1">交通アクセス</h4>
+              <p class="text-on-surface-variant text-sm">JR盛岡駅から車で10分</p>
+              <p class="text-on-surface-variant text-sm">バス停「茶畑」下車 徒歩3分</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a class="inline-flex items-center justify-center w-full bg-primary text-white py-4 rounded-lg text-lg font-headline tracking-widest hover:bg-primary-container transition-all" href="tel:019-634-0535">
+            <span class="material-symbols-outlined mr-2">call</span>019-634-0535
+          </a>
+        </div>
+      </div>
+      <div class="lg:w-3/5 observe-fade">
+        <div class="h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-lg">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d49583.75!2d141.1!3d39.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f857892be82a4a3%3A0x14e7b1e2e9fe1e0b!2z55uB5bKh5biC!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-xl"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========================================= -->
+<!-- ========== PAGE: CONTACT ================ -->
+<!-- ========================================= -->
+<div id="page-contact" class="page">
+  <div class="pt-24 md:pt-28 pb-16 md:pb-24 bg-primary px-6 md:px-24">
+    <div class="max-w-7xl mx-auto fade-in">
+      <p class="text-secondary-fixed-dim font-label tracking-[0.3em] text-sm mb-4">CONTACT</p>
+      <h1 class="text-3xl md:text-5xl font-headline text-white tracking-widest">ご予約・お問い合わせ</h1>
+    </div>
+  </div>
+
+  <section class="py-20 md:py-28 px-6 md:px-24 bg-surface">
+    <div class="max-w-5xl mx-auto flex flex-col lg:flex-row gap-12 md:gap-16">
+      <!-- Phone -->
+      <div class="lg:w-2/5 observe-fade">
+        <h2 class="text-2xl font-headline text-primary tracking-widest mb-6">お電話でのご予約</h2>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">お電話での直接のご予約が最もスムーズです。お身体の状態やご希望をお伺いし、最適な予約日時をご提案いたします。</p>
+        <a href="tel:019-634-0535" class="inline-flex items-center bg-primary text-white px-8 py-5 rounded-xl font-headline tracking-widest text-xl hover:bg-primary-container transition-all w-full justify-center mb-4">
+          <span class="material-symbols-outlined mr-3 text-2xl">call</span>019-634-0535
+        </a>
+        <p class="text-xs text-on-surface-variant text-center">受付時間: 9:00〜19:00（日祝休み）</p>
+
+        <div class="mt-10 p-6 bg-surface-container-low rounded-xl">
+          <h3 class="font-headline text-primary tracking-widest mb-4 text-sm">院の情報</h3>
+          <div class="space-y-3 text-sm text-on-surface-variant">
+            <p class="flex items-center"><span class="material-symbols-outlined text-secondary mr-2 text-lg">location_on</span>岩手県盛岡市茶畑1-1-1</p>
+            <p class="flex items-center"><span class="material-symbols-outlined text-secondary mr-2 text-lg">schedule</span>9:00〜12:00 / 14:00〜19:00</p>
+            <p class="flex items-center"><span class="material-symbols-outlined text-secondary mr-2 text-lg">event_busy</span>定休日: 日曜・祝祭日</p>
+            <p class="flex items-center"><span class="material-symbols-outlined text-secondary mr-2 text-lg">local_parking</span>駐車場3台完備</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="lg:w-3/5 observe-fade">
+        <h2 class="text-2xl font-headline text-primary tracking-widest mb-6">お問い合わせフォーム</h2>
+        <p class="text-on-surface-variant text-sm mb-8">お問い合わせ内容を送信いただけます。2営業日以内にご返信いたします。お急ぎの方はお電話にてお願いいたします。</p>
+        <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-primary mb-2">お名前 <span class="text-error text-xs">*</span></label>
+              <input type="text" required placeholder="山田 太郎" class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm focus:border-secondary transition-colors"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-primary mb-2">フリガナ</label>
+              <input type="text" placeholder="ヤマダ タロウ" class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm focus:border-secondary transition-colors"/>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-primary mb-2">電話番号 <span class="text-error text-xs">*</span></label>
+              <input type="tel" required placeholder="090-1234-5678" class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm focus:border-secondary transition-colors"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-primary mb-2">メールアドレス</label>
+              <input type="email" placeholder="example@email.com" class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm focus:border-secondary transition-colors"/>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-primary mb-2">お問い合わせ種別</label>
+            <select class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm focus:border-secondary transition-colors">
+              <option>ご予約のお問い合わせ</option>
+              <option>施術内容についてのご質問</option>
+              <option>料金についてのご質問</option>
+              <option>その他のお問い合わせ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-primary mb-2">ご希望の施術コース</label>
+            <select class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm focus:border-secondary transition-colors">
+              <option>未定・ご相談</option>
+              <option>全身調整コース（60分 ¥6,000）</option>
+              <option>自律神経調整（75分 ¥7,500）</option>
+              <option>産後骨盤矯正（50分 ¥5,500）</option>
+              <option>スポーツ整体（60分 ¥6,500）</option>
+              <option>小顔・美容整体（45分 ¥5,000）</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-primary mb-2">症状・ご相談内容 <span class="text-error text-xs">*</span></label>
+            <textarea required rows="5" placeholder="お悩みの症状やご質問など、お気軽にご記入ください。" class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm focus:border-secondary transition-colors resize-none"></textarea>
+          </div>
+          <div class="flex items-start">
+            <input type="checkbox" required id="privacy" class="mt-1 mr-3 accent-secondary"/>
+            <label for="privacy" class="text-xs text-on-surface-variant">個人情報の取り扱いに同意の上、送信してください。お預かりした個人情報は、お問い合わせへの対応以外の目的では使用いたしません。</label>
+          </div>
+          <button type="submit" class="w-full bg-secondary text-on-secondary py-4 rounded-lg font-headline tracking-widest text-lg hover:opacity-90 transition-all active:scale-[0.98]">
+            送信する
+          </button>
+        </form>
+        <div id="formSuccess" class="hidden text-center py-12">
+          <span class="material-symbols-outlined text-secondary text-5xl mb-4">check_circle</span>
+          <h3 class="text-xl font-headline text-primary tracking-widest mb-4">送信が完了しました</h3>
+          <p class="text-on-surface-variant text-sm">2営業日以内にご返信いたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-primary text-on-primary-container w-full pt-16 md:pt-20 pb-8 md:pb-10">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-10 px-6 md:px-16 max-w-7xl mx-auto">
+    <div class="md:col-span-1">
+      <div class="text-xl font-headline text-white mb-4 tracking-widest">中央整体接骨院</div>
+      <p class="text-on-primary-container/70 text-xs leading-loose">
+        〒020-0000<br/>岩手県盛岡市茶畑1-1-1<br/>
+        TEL: 019-634-0535
+      </p>
+    </div>
+    <div>
+      <h4 class="text-white font-headline mb-4 tracking-widest text-sm">院について</h4>
+      <div class="space-y-2">
+        <a onclick="navigateTo('about')" class="block text-on-primary-container/70 hover:text-secondary-fixed-dim transition-colors text-xs cursor-pointer">当院について</a>
+        <a onclick="navigateTo('services')" class="block text-on-primary-container/70 hover:text-secondary-fixed-dim transition-colors text-xs cursor-pointer">施術内容</a>
+        <a onclick="navigateTo('price')" class="block text-on-primary-container/70 hover:text-secondary-fixed-dim transition-colors text-xs cursor-pointer">料金表</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-headline mb-4 tracking-widest text-sm">ご利用案内</h4>
+      <div class="space-y-2">
+        <a onclick="navigateTo('firstvisit')" class="block text-on-primary-container/70 hover:text-secondary-fixed-dim transition-colors text-xs cursor-pointer">初めての方へ</a>
+        <a onclick="navigateTo('testimonials')" class="block text-on-primary-container/70 hover:text-secondary-fixed-dim transition-colors text-xs cursor-pointer">患者様の声</a>
+        <a onclick="navigateTo('faq')" class="block text-on-primary-container/70 hover:text-secondary-fixed-dim transition-colors text-xs cursor-pointer">よくある質問</a>
+        <a onclick="navigateTo('access')" class="block text-on-primary-container/70 hover:text-secondary-fixed-dim transition-colors text-xs cursor-pointer">アクセス</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-headline mb-4 tracking-widest text-sm">ご予約</h4>
+      <a href="tel:019-634-0535" class="flex items-center text-white font-headline tracking-widest text-lg mb-3 hover:text-secondary-fixed-dim transition-colors">
+        <span class="material-symbols-outlined mr-2">call</span>019-634-0535
+      </a>
+      <p class="text-on-primary-container/60 text-xs mb-4">受付 9:00〜19:00（日祝休み）</p>
+      <button onclick="navigateTo('contact')" class="w-full border border-on-primary-container/30 text-white py-2.5 rounded-lg font-headline tracking-widest text-xs hover:bg-white/10 transition-all">
+        お問い合わせ
+      </button>
+    </div>
+  </div>
+  <div class="border-t border-on-primary-container/10 mt-12 pt-8 text-center">
+    <p class="text-on-primary-container/40 text-xs tracking-widest">&copy; 中央整体接骨院 All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Fixed mobile CTA -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-lg border-t border-outline-variant/20 px-4 py-3 flex gap-3 xl:hidden">
+  <a href="tel:019-634-0535" class="flex-1 bg-primary text-white py-3 rounded-lg font-headline tracking-widest text-sm text-center flex items-center justify-center">
+    <span class="material-symbols-outlined mr-1 text-lg">call</span>電話する
+  </a>
+  <button onclick="navigateTo('contact')" class="flex-1 bg-secondary text-on-secondary py-3 rounded-lg font-headline tracking-widest text-sm">
+    お問い合わせ
+  </button>
+</div>
+<!-- Spacer for mobile CTA -->
+<div class="h-16 xl:hidden"></div>
+
+<script>
+// Page navigation
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    // Re-observe
+    setTimeout(observeElements, 100);
+    // Update nav active state
+    updateNavActive(page);
+  }
+  // Update hash
+  history.pushState(null, '', '#' + page);
+}
+
+function updateNavActive(page) {
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.remove('text-secondary', 'font-semibold');
+    l.classList.add('text-on-surface-variant');
+  });
+}
+
+// Mobile menu
+function toggleMenu() {
+  document.querySelector('.hamburger').classList.toggle('open');
+  document.querySelector('.mobile-menu').classList.toggle('open');
+}
+function closeMenu() {
+  document.querySelector('.hamburger').classList.remove('open');
+  document.querySelector('.mobile-menu').classList.remove('open');
+}
+
+// FAQ toggle
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const icon = btn.querySelector('.material-symbols-outlined');
+  answer.classList.toggle('open');
+  icon.style.transform = answer.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+// Contact form
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.remove('hidden');
+}
+
+// Scroll observer
+let currentObserver = null;
+function observeElements() {
+  if (currentObserver) currentObserver.disconnect();
+  currentObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+  // Only observe elements inside the active page
+  const activePage = document.querySelector('.page.active');
+  if (activePage) {
+    activePage.querySelectorAll('.observe-fade').forEach(el => {
+      if (!el.classList.contains('visible')) {
+        currentObserver.observe(el);
+      }
+    });
+  }
+  // Also check elements already in viewport
+  setTimeout(() => {
+    const active = document.querySelector('.page.active');
+    if (active) {
+      active.querySelectorAll('.observe-fade:not(.visible)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.classList.add('visible');
+        }
+      });
+    }
+  }, 200);
+}
+
+// Nav scroll effect
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  const scroll = window.scrollY;
+  if (scroll > 100) {
+    nav.classList.add('shadow-lg');
+  } else {
+    nav.classList.remove('shadow-lg');
+  }
+  lastScroll = scroll;
+});
+
+// Hash routing
+function handleHash() {
+  const hash = window.location.hash.replace('#', '') || 'home';
+  navigateTo(hash);
+}
+window.addEventListener('hashchange', handleHash);
+window.addEventListener('load', () => {
+  handleHash();
+  observeElements();
+});
+</script>
+</body>
+</html>
